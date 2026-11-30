@@ -93,32 +93,6 @@
       background-size: 24px 24px;
     }
 
-    /* ── Back button ── */
-    .back-btn-wrap { margin: 16px var(--page-margin) 0; }
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 14px 7px 10px; border-radius: 100px;
-      text-decoration: none;
-      font-family: var(--font-family); font-size: 14px; font-weight: 500;
-      color: #5F706D; position: relative;
-      transition: color 0.28s cubic-bezier(0.16,1,0.3,1),
-                  transform 0.2s cubic-bezier(0.16,1,0.3,1);
-    }
-    .back-btn::before {
-      content: ''; position: absolute; inset: 0; border-radius: 100px;
-      background: rgba(48,70,66,0.06);
-      transform: scale(0.82); opacity: 0;
-      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .back-btn:hover { color: #304642; }
-    .back-btn:hover::before { transform: scale(1); opacity: 1; }
-    .back-btn:active { transform: scale(0.95); transition-duration: 0.08s; }
-    .back-chevron {
-      display: inline-flex; flex-shrink: 0;
-      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
-    }
-    .back-btn:hover .back-chevron { transform: translateX(-4px); }
 
     .hero-header {
       background-color: var(--path-wash);
@@ -1015,6 +989,8 @@
   .nav-progress-bar-wrap:hover .nav-progress-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (max-width: 680px) { .nav-progress-widget { background: transparent; padding: 0; } .nav-progress-bar-wrap { display: none; } .nav-continue-btn { font-size: 12px; padding: 0 15px; } }
   </style>
+  <link rel="stylesheet" href="breadcrumbs.css">
+  <script src="breadcrumbs.js"></script>
 </head>
 <body>
 
@@ -1024,7 +1000,6 @@
       <a class="logo" href="index.html">Inact <span>learn</span></a>
       <nav class="nav">
         <a href="index.html">Home</a>
-        <a href="now-hub.html" class="active">Learning Paths</a>
         <a href="catalog.html">Catalog</a>
         <a href="my-courses.html">My Courses</a>
       </nav>
@@ -1038,21 +1013,14 @@
         </a>
         <a id="nav-continue-btn" class="nav-continue-btn" href="catalog.html"><span id="nav-continue-label">Start learning</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a>
       </div>
-      <button class="nav-notif-btn" aria-label="Notifications"><span class="nav-notif-icon"></span></button>
+      <button class="nav-notif-btn" aria-label="Bookmarks"><span class="nav-notif-icon"></span></button>
       <a href="profile.html" class="nav-avatar" aria-label="User profile"><span>ER</span></a>
     </div>
   </header>
 
   <!-- Main Content -->
   <div class="main-container">
-    <div class="back-btn-wrap">
-      <a id="back-btn" href="index.html?view=catalog" class="back-btn">
-        <svg class="back-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span id="back-btn-label">Back to learning paths</span>
-      </a>
-    </div>
+    <nav class="crumbs hub-crumbs" aria-label="Breadcrumb"><ol id="crumbs-list"></ol></nav>
     <!-- Hero Header -->
     <section class="hero-header">
       <div class="hero-content">
@@ -1103,6 +1071,9 @@
 
   <script>
     localStorage.setItem('lastHub', 'now-hub.html');
+
+    // Keep the entry point (catalog or learning paths) for the course breadcrumb
+    const HUB_FROM = new URLSearchParams(window.location.search).get('from') === 'catalog' ? 'catalog' : 'hub';
 
     const courses = [
       {
@@ -1207,7 +1178,7 @@
 
     function renderCourseCard(course, index, nextCourseId) {
       const { completed, progress } = getCourseProgress(course.id);
-      const href = `course.html?course=${course.file}&path=now&hub=now-hub.html&from=hub`;
+      const href = `course.html?course=${course.file}&path=now&hub=now-hub.html&from=${HUB_FROM}`;
       const ctaText = completed ? 'Review course' : (progress > 0 ? 'Continue course' : 'Start course');
       
       const pct = completed ? 100 : progress;
@@ -1313,7 +1284,7 @@
       const startBtn = document.getElementById('start-btn');
       const startBtnLabel = document.getElementById('start-btn-label');
       if (startBtn && nextCourse) {
-        startBtn.href = `course.html?course=${nextCourse.file}&path=now&hub=now-hub.html&from=hub`;
+        startBtn.href = `course.html?course=${nextCourse.file}&path=now&hub=now-hub.html&from=${HUB_FROM}`;
         const { completed, progress } = getCourseProgress(nextCourse.id);
         if (startBtnLabel) {
           if (completed) startBtnLabel.textContent = 'Review';
@@ -1395,24 +1366,10 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      const fromParam = new URLSearchParams(window.location.search).get('from');
-      const origin = sessionStorage.getItem('hub-origin') || 'catalog';
-      const backBtn = document.getElementById('back-btn');
-      const backLabel = document.getElementById('back-btn-label');
-      if (backBtn) {
-        if (fromParam === 'catalog') {
-          backBtn.href = 'catalog.html';
-          if (backLabel) backLabel.textContent = 'Catalog';
-        } else {
-          backBtn.href = 'index.html';
-          if (origin === 'home') {
-            if (backLabel) backLabel.textContent = 'Back to home';
-          } else {
-            if (backLabel) backLabel.textContent = 'Back to learning paths';
-            backBtn.addEventListener('click', () => sessionStorage.setItem('return-view', 'catalog'));
-          }
-        }
-      }
+      LearnCrumbs.render(document.getElementById('crumbs-list'), [
+        LearnCrumbs.root(HUB_FROM),
+        { label: 'Inact Now Fundamentals', icon: 'path', current: true }
+      ]);
       checkReturnFromCourse();
       renderCourses();
       observeCards();

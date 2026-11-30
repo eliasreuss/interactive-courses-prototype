@@ -8,6 +8,7 @@
   <meta http-equiv="Expires" content="0">
   <title>Interactive Learning Flow</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="breadcrumbs.css">
   <style>
     :root {
       --color-bg: #F5F5F2;
@@ -65,28 +66,28 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      flex-shrink: 0;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 52%;
     }
-    
-    .back-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: none;
-      border: none;
-      font-family: var(--font-family);
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--color-ui-dark);
-      cursor: pointer;
-      padding: 8px 0;
-      white-space: nowrap;
+
+    /* Tighter headers: drop the root crumb, then the path name (icon stays) */
+    @media (max-width: 1180px) {
+      .crumb.is-root { display: none; }
+      .crumb.is-root + .crumb::before { display: none; }
     }
-    
-    .back-btn:hover {
-      color: var(--color-accent);
+    @media (max-width: 680px) {
+      .header-left { flex: 1 1 auto; max-width: none; }
+      .header-left .header-divider { display: none; }
+      .crumb-current .crumb-chip { display: none; }
+      .crumb.is-current { flex: 1 1 auto; }
+      .app-header .progress-container { flex: 0 0 auto; margin: 0 12px; }
+      .app-header .progress-bar { display: none; }
     }
-    
+    @media (max-width: 900px) {
+      .crumb.is-path .crumb-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    }
+
     .header-divider {
       width: 1px;
       height: 24px;
@@ -143,15 +144,6 @@
       gap: 16px;
     }
     
-    .flow-name {
-      font-size: 14px;
-      color: var(--color-ui-dark);
-    }
-    
-    .flow-name span {
-      font-weight: 600;
-    }
-
     .course-share-btn {
       display: inline-flex; align-items: center; justify-content: center;
       width: 38px; height: 38px; padding: 0; border-radius: 500px;
@@ -201,75 +193,6 @@
     .share-action-btn .sp-check-line { stroke: white; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke-dasharray: 22; stroke-dashoffset: 22; animation: sp-check 0.38s cubic-bezier(0.22,1,0.36,1) forwards; }
     @keyframes sp-check { to { stroke-dashoffset: 0; } }
 
-    /* ── LP NUDGE (catalog entry prompt) ── */
-    .flow-name { position: relative; }
-    .lp-nudge {
-      position: absolute;
-      top: calc(100% + 14px);
-      right: 0;
-      width: 288px;
-      background: #FFFFFF;
-      border: 1px solid oklch(0.91 0.006 165);
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(48,70,66,0.08), 0 20px 48px rgba(48,70,66,0.14);
-      overflow: hidden;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-6px);
-      transition: opacity 0.28s cubic-bezier(0.22,1,0.36,1), transform 0.28s cubic-bezier(0.22,1,0.36,1);
-      z-index: 200;
-    }
-    .lp-nudge.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .lp-nudge::before {
-      content: '';
-      position: absolute;
-      top: -5px; right: 24px;
-      width: 10px; height: 10px;
-      background: #FFFFFF;
-      border-top: 1px solid oklch(0.91 0.006 165);
-      border-left: 1px solid oklch(0.91 0.006 165);
-      transform: rotate(45deg);
-    }
-    .lp-nudge-body { padding: 18px 18px 14px; }
-    .lp-nudge-eyebrow {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
-      color: #5F706D; margin-bottom: 7px;
-    }
-    .lp-nudge-text {
-      font-size: 14px; font-weight: 400; line-height: 1.55;
-      color: #304642; margin: 0 0 14px;
-    }
-    .lp-nudge-text strong { font-weight: 600; }
-    .lp-nudge-actions { display: flex; gap: 8px; }
-    .lp-nudge-primary {
-      flex: 1; padding: 9px 14px; border-radius: 100px;
-      background: #304642; color: #FFFFFF;
-      font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600;
-      border: none; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: background 0.15s ease;
-    }
-    .lp-nudge-primary:hover { background: #243630; }
-    .lp-nudge-dismiss {
-      padding: 9px 14px; border-radius: 100px;
-      background: transparent; border: 1.5px solid rgba(48,70,66,0.12);
-      color: #5F706D; font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 500;
-      cursor: pointer; white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-    .lp-nudge-dismiss:hover { border-color: rgba(48,70,66,0.25); color: #304642; }
-    .lp-nudge-timer { height: 3px; background: rgba(48,70,66,0.06); }
-    .lp-nudge-timer-fill {
-      height: 100%; background: rgba(48,70,66,0.25);
-      transform-origin: left center;
-      animation: lp-nudge-drain 12s linear forwards;
-    }
-    @keyframes lp-nudge-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-    @media (prefers-reduced-motion: reduce) {
-      .lp-nudge { transition: none; }
-      .lp-nudge-timer-fill { animation: none; transform: scaleX(0); }
-    }
-
     /* ========== MAIN CONTENT AREA ========== */
     .main-content {
       display: flex;
@@ -279,214 +202,210 @@
     }
     
     /* ========== SIDEBAR (Table of Contents) ========== */
+    /* One panel: path header, then every course in the path. The current
+       course sits on a tinted block with its sections; the others are single
+       rows that ask before leaving. */
     .sidebar {
       width: 320px;
       flex-shrink: 0;
       padding: 24px 12px 24px 24px;
       overflow-y: auto;
       overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      min-height: 0; /* Allow flex item to shrink below content size */
-      max-height: 100%; /* Constrain to parent height */
+      min-height: 0;
+      max-height: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(48,70,66,0.18) transparent;
     }
-    
-    /* TOC Section (Parent) */
-    .toc-section {
-      background: #fff;
-      border-radius: 15px;
+    .toc-panel {
+      background: var(--color-card-bg);
+      border-radius: 20px;
       box-shadow: var(--shadow-card);
-      overflow: visible; /* Allow content to be visible for scrolling */
-      flex-shrink: 0; /* Prevent sections from shrinking */
-    }
-    
-    .toc-section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      cursor: pointer;
-      transition: background 0.2s;
-      /* Match section radius so hover fill respects corners (parent uses overflow: visible) */
-      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 64px; /* clears the floating assistant button when scrolled */
     }
 
-    .toc-section.expanded .toc-section-header {
-      border-radius: 15px 15px 0 0;
-    }
-    
-    .toc-section-header:hover {
-      background: #fafafa;
-    }
-    
-    .toc-section-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    
-    .toc-indicator {
-      width: 12px;
-      height: 12px;
-      border-radius: 100px;
-      flex-shrink: 0;
-    }
-    
-    .toc-indicator.completed {
-      background: var(--color-ui-dark) url('SVGs/CheckMark.svg') no-repeat center center;
-      background-size: 60%;
-      border: none;
-    }
-    
-    .toc-indicator.completed::after {
-      display: none;
-    }
-    
-    .toc-indicator.active {
-      background: var(--color-ui-dark);
-    }
-    
-    .toc-indicator.current-node {
-      background: var(--color-accent);
-    }
-    
-    .toc-section-title.current-text {
-      color: var(--color-accent);
-      font-weight: 600;
-    }
-    
-    .toc-indicator.unvisited {
-      background: var(--color-unvisited);
-    }
-    
-    .toc-section-title {
-      font-size: clamp(13px, 0.8rem + 0.2vw, 15px);
-      font-weight: 400;
+    .toc-path {
+      display: flex; align-items: center; gap: 12px;
+      padding: 6px 8px 8px;
+      margin-bottom: 12px;
       color: var(--color-ui-dark);
+      text-decoration: none;
+      border-radius: 12px 12px 0 0;
     }
-    
-    .toc-section.expanded .toc-section-title {
-      font-weight: 600;
+    .toc-path-chip {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(48,70,66,0.07);
+      transition: background 0.15s ease;
     }
-    
-    .toc-chevron {
-      width: 12px;
-      height: 12px;
-      transition: transform 0.2s;
-    }
-    
-    .toc-chevron path {
-      stroke: var(--color-unvisited);
-    }
-    
-    .toc-section.expanded .toc-chevron {
-      transform: rotate(180deg);
-    }
-    
-    .toc-section.expanded .toc-chevron path {
-      stroke: var(--color-ui-dark);
-    }
-    
-    /* TOC Children (Dropdown) */
-    .toc-children {
-      display: none;
-      background: var(--color-dropdown-bg);
-      padding: 12px 16px;
-      flex-direction: column;
-      gap: 16px;
-      overflow: visible; /* Allow content to be visible */
-    }
-    
-    .toc-section.expanded .toc-children {
-      display: flex;
-      border-radius: 0 0 15px 15px;
-    }
-    
-    .toc-child {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .toc-path-chip .ico { width: 18px; height: 18px; }
+    .toc-path-text { display: flex; flex-direction: column; min-width: 0; }
+    .toc-path-title { font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .toc-path-label { font-size: 11px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase; line-height: 1.4; color: #5F706D; margin-bottom: 2px; }
+    .toc-path:hover .toc-path-chip { background: rgba(48,70,66,0.12); }
+    .toc-path:hover .toc-path-title { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(48,70,66,0.35); }
+
+    .toc-courses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+
+    .toc-course-row {
+      width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px;
+      border: 0; background: none; border-radius: 10px;
+      font-family: inherit; text-align: left; color: var(--color-ui-dark);
       cursor: pointer;
-      transition: opacity 0.2s;
+      transition: background 0.15s ease;
     }
-    
-    .toc-child:hover {
-      opacity: 0.7;
+    .toc-course-row:hover,
+    .toc-course.is-confirming .toc-course-row { background: rgba(48,70,66,0.05); }
+    .toc-course-chip {
+      width: 32px; height: 32px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(48,70,66,0.06);
     }
-    
-    .toc-child-indicator {
-      width: 12px;
-      height: 12px;
-      border-radius: 9999px;
-      flex-shrink: 0;
+    .toc-course-chip .ico { width: 17px; height: 13px; background-color: #6B7B78; }
+    .toc-course:not(.is-current) .toc-course-chip { width: 18px; height: 18px; background: none; }
+    .toc-course:not(.is-current) .toc-course-chip .ico { width: 15px; height: 12px; background-color: #9AA7A5; }
+    .toc-course-title { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 400; line-height: 1.4; color: #5F706D; }
+    .toc-course-row:hover .toc-course-title,
+    .toc-course.is-confirming .toc-course-title { color: var(--color-ui-dark); }
+    .toc-course-row:hover .toc-course-chip .ico { background-color: #6B7B78; }
+    .toc-course-status {
+      position: relative; width: 20px; height: 20px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
     }
-    
-    .toc-child-indicator.active {
-      background: var(--color-accent);
+    .toc-course-status .st { transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1); }
+    .toc-course-status .ico-exit {
+      position: absolute; inset: 0; margin: auto;
+      width: 10px; height: 10px; background-color: var(--color-ui-dark);
+      opacity: 0; transform: translate(-3px, 3px);
+      transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.22,1,0.36,1);
     }
-    
-    .toc-child-indicator.visited {
-      background: var(--color-ui-dark) url('SVGs/CheckMark.svg') no-repeat center center;
-      background-size: 60%;
-      border: none;
+    .toc-course-row:hover .toc-course-status .st,
+    .toc-course-row:focus-visible .toc-course-status .st,
+    .toc-course.is-confirming .toc-course-status .st { opacity: 0; transform: scale(0.6); }
+    .toc-course-row:hover .ico-exit,
+    .toc-course-row:focus-visible .ico-exit,
+    .toc-course.is-confirming .ico-exit { opacity: 1; transform: none; }
+
+    .st { display: block; flex-shrink: 0; }
+    .st-done {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: rgba(48,70,66,0.6) url('SVGs/CheckMark.svg') no-repeat center / 60%;
     }
-    
-    .toc-child-indicator.unvisited {
-      background: var(--color-unvisited);
-      border: none;
+    .st-new { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #D3D9D8; }
+    .st-ring { width: 14px; height: 14px; transform: rotate(-90deg); }
+    .toc-course-row:hover .st-ring { transform: rotate(-90deg) scale(0.6); }
+    .st-ring circle { fill: none; stroke-width: 2.5; }
+    .st-ring .bg { stroke: rgba(48,70,66,0.16); }
+    .st-ring .fg { stroke: rgba(48,70,66,0.6); stroke-linecap: round; }
+
+    /* Current course: tinted block, sections hang off a 1px guide line */
+    .toc-course.is-current {
+      background: rgba(48,70,66,0.05);
+      border-radius: 16px;
+      padding: 8px 6px 10px;
+      margin: 12px 0;
     }
-    
-    .toc-child-indicator.sidequest {
-      background: transparent;
-      border: none;
+    .toc-course-head { display: flex; align-items: center; gap: 12px; padding: 6px 6px 12px; }
+    .is-current .toc-course-chip { width: 34px; height: 34px; background: var(--color-ui-dark); }
+    .is-current .toc-course-chip .ico { width: 18px; height: 14px; background-color: #F9F7F5; }
+    .is-current .toc-course-title { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--color-ui-dark); }
+    .toc-sections {
+      margin: 0 0 0 23px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(48,70,66,0.1);
     }
-    
-    .toc-child-title {
-      font-size: clamp(11px, 0.7rem + 0.15vw, 13px);
-      font-weight: 400;
-      color: var(--color-muted);
+    .toc-sec + .toc-sec { margin-top: 6px; }
+    .toc-sec-head {
+      width: 100%;
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 10px;
+      border: 0; background: none; border-radius: 10px;
+      font-family: inherit; font-size: 14.5px; font-weight: 600; line-height: 1.35;
+      color: var(--color-ui-dark); text-align: left; cursor: pointer;
+      transition: background 0.15s ease;
     }
-    
-    .toc-child.unvisited .toc-child-title {
-      color: var(--color-unvisited);
+    .toc-sec-head:hover { background: rgba(48,70,66,0.05); }
+    .toc-sec:not(.is-open) .toc-sec-head { color: #3E5551; font-weight: 500; }
+    .toc-sec-title { flex: 1; min-width: 0; }
+    .toc-sec-done {
+      width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(48,70,66,0.55) url('SVGs/CheckMark.svg') no-repeat center / 58%;
     }
-    
-    .toc-child.visited .toc-child-title {
-      color: var(--color-muted);
+    .toc-sec-chev { width: 12px; height: 12px; flex-shrink: 0; color: #8A9A97; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), color 0.15s ease; }
+    .toc-sec.is-open .toc-sec-chev { transform: rotate(180deg); color: var(--color-ui-dark); }
+    .toc-sec-body { display: none; flex-direction: column; gap: 2px; padding: 0 0 12px; }
+    .toc-sec.is-open .toc-sec-body { display: flex; }
+    .toc-sec.is-flat .toc-sec-body { display: flex; padding: 4px 0; }
+    .toc-sec.is-flat .toc-slide { padding-left: 10px; font-size: 14px; }
+
+    .toc-slide {
+      width: 100%;
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 10px 7px 20px;
+      border: 0; background: none; border-radius: 10px;
+      font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1.4;
+      color: #4F6461; text-align: left; cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    
-    .toc-child.active .toc-child-title {
-      color: var(--color-accent);
-      font-weight: 600;
+    .toc-slide:hover { background: rgba(48,70,66,0.05); color: var(--color-ui-dark); }
+    .toc-slide.is-unvisited { color: #687A77; }
+    .toc-slide.is-active,
+    .toc-slide.is-active:hover { background: #FFEEE4; color: #B23E00; font-weight: 600; }
+    .toc-slide-title { min-width: 0; }
+    .toc-slide.is-sq { padding-left: 42px; }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-sizing: border-box; }
+    .dot.unvisited { border: 1.5px solid #C9D0CE; }
+    .dot.visited { background: var(--color-ui-dark) url('SVGs/CheckMark.svg') no-repeat center / 60%; }
+    .dot.active { background: var(--color-accent); }
+
+    .toc-step-dots { display: inline-flex; align-items: center; gap: 6px; margin-left: 2px; flex-shrink: 0; }
+    .toc-step-dot { width: 5px; height: 5px; border-radius: 50%; background: #C9D0CE; cursor: pointer; }
+    .toc-step-dot.visited { background: var(--color-ui-dark); }
+    .toc-step-dot.active { background: var(--color-accent); }
+
+    /* Leave-course confirm: expands under the clicked course row */
+    .toc-leave {
+      margin: 4px 4px 8px;
+      padding: 14px;
+      background: var(--color-card-bg);
+      border: 1px solid rgba(48,70,66,0.12);
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(48,70,66,0.06);
+      scroll-margin-bottom: 80px;
+      animation: toc-leave-in 0.22s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes toc-leave-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+    .toc-leave-text { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: #5F706D; }
+    .toc-leave-text strong { display: block; margin-bottom: 2px; font-weight: 600; color: var(--color-ui-dark); }
+    .toc-leave-actions { display: flex; gap: 8px; }
+    .toc-leave-go {
+      flex: 1; min-width: 0;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 14px; border-radius: 100px;
+      background: var(--color-ui-dark); color: #F9F7F5;
+      font-family: inherit; font-size: 13px; font-weight: 600; text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .toc-leave-go:hover { background: #243630; }
+    .toc-leave-go span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .toc-leave-stay {
+      padding: 9px 14px; border-radius: 100px;
+      border: 1.5px solid rgba(48,70,66,0.14); background: transparent;
+      color: #5F706D; font-family: inherit; font-size: 13px; font-weight: 500;
+      cursor: pointer; white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .toc-leave-stay:hover { border-color: rgba(48,70,66,0.28); color: var(--color-ui-dark); }
+
+    .toc-panel :is(a, button):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      .toc-leave { animation: none; }
+      .toc-course-status .st, .toc-course-status .ico-exit, .toc-sec-chev { transition: none; }
     }
 
-    /* Sidequest step dots */
-    .toc-step-dots {
-      margin-left: 6px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .toc-step-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
-      background: var(--color-unvisited);
-      opacity: 0.9;
-      cursor: pointer;
-    }
-    .toc-step-dot.visited {
-      background: var(--color-ui-dark);
-      opacity: 0.9;
-    }
-    .toc-step-dot.active {
-      background: var(--color-accent);
-      opacity: 1;
-    }
-    .toc-step-dot:hover { opacity: 0.7; }
-    
     /* ========== CONTENT CARD AREA ========== */
     .content-area {
       flex: 1;
@@ -1088,12 +1007,10 @@
         width: 380px;
         padding: 28px 16px 28px 28px;
       }
-      .toc-section-title {
-        font-size: 16px;
-      }
-      .toc-child-title {
-        font-size: 14px;
-      }
+      .toc-sec-head { font-size: 15.5px; }
+      .toc-slide { font-size: 14px; }
+      .toc-course-title { font-size: 15px; }
+      .is-current .toc-course-title { font-size: 16px; }
       .card-text-content {
         max-width: 1400px;
       }
@@ -1200,10 +1117,10 @@
         --spacing-content: clamp(18px, 2vw, 36px);
       }
       .app-header {
-        padding: 12px 24px;
+        padding: 16px 24px;
       }
       .sidebar {
-        width: 280px;
+        width: 300px;
         padding: 20px 10px 20px 20px;
       }
       .hero-layout {
@@ -1425,6 +1342,19 @@
       flex-shrink: 0;
     }
 
+    /* Compact footer nav: slimmer bar, smaller buttons and logo */
+    .content-card .card-footer { padding: 14px clamp(20px, 2.2vw, 32px); }
+    .content-card .footer-logo { height: 18px; }
+    .content-card .footer-right { gap: 8px; }
+    .card-footer .btn {
+      gap: 6px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+    .card-footer .btn-outline { padding: 8px 17px; }
+    .card-footer .btn svg { width: 7px; height: 11px; }
+
     /* Truncate inner label when buttons include a <span> */
     .btn > span {
       min-width: 0;
@@ -1559,12 +1489,7 @@
     <!-- Header -->
     <header class="app-header">
       <div class="header-left">
-        <button class="back-btn" id="back-btn">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span id="back-btn-text">Learning Path</span>
-        </button>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol id="crumbs-list"></ol></nav>
         <div class="header-divider"></div>
     </div>
       <div class="progress-container">
@@ -1574,20 +1499,6 @@
         <span class="progress-percent" id="progress-percent">0%</span>
       </div>
       <div class="header-right">
-        <div class="header-divider"></div>
-        <div class="flow-name">Course: <span id="flow-title">Loading...</span>
-          <div class="lp-nudge" id="lp-nudge" role="status" aria-live="polite">
-            <div class="lp-nudge-body">
-              <div class="lp-nudge-eyebrow">Part of a learning path</div>
-              <p class="lp-nudge-text">This course is part of <strong id="lp-nudge-name"></strong>. Open the full path instead?</p>
-              <div class="lp-nudge-actions">
-                <a href="#" id="lp-nudge-link" class="lp-nudge-primary">Open path</a>
-                <button class="lp-nudge-dismiss" id="lp-nudge-dismiss">Stay here</button>
-              </div>
-            </div>
-            <div class="lp-nudge-timer" id="lp-nudge-timer"></div>
-          </div>
-        </div>
         <div class="header-divider"></div>
         <button class="course-share-btn" id="course-share-btn" aria-label="Share this course">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1601,8 +1512,7 @@
     <!-- Main Content -->
     <div class="main-content">
       <!-- Sidebar (Table of Contents) -->
-      <aside class="sidebar" id="sidebar">
-        <!-- TOC sections will be generated dynamically -->
+      <aside class="sidebar" id="sidebar" aria-label="Course contents">
       </aside>
       
       <!-- Content Area -->
@@ -1642,6 +1552,8 @@
   
   <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
   <script src="tutorials.js"></script>
+  <script src="sol-colors.js"></script>
+  <script src="breadcrumbs.js"></script>
   <script>
     // ========== GLOBAL STATE ==========
     let courseData = [];
@@ -2363,14 +2275,14 @@
           </div>`;
 
         const hubBtn = element.querySelector('[data-action="hub"]');
-        if (hubBtn) hubBtn.onclick = () => { window.location.href = hubPage; };
+        if (hubBtn) hubBtn.onclick = () => { window.location.href = coursePath === 'custom' ? hubPage : hubHref(); };
         const achBtn = element.querySelector('[data-action="achievements"]');
         if (achBtn) achBtn.onclick = () => { window.location.href = 'profile.html'; };
         element.querySelector('[data-action="next"]').onclick = () => {
           if (!ach && nextCourseFile) {
-            window.location.href = `course.html?course=${encodeURIComponent(nextCourseFile)}&path=${encodeURIComponent(coursePath)}&hub=${encodeURIComponent(hubPage)}&from=hub`;
+            window.location.href = courseHref(nextCourseFile);
           } else {
-            window.location.href = hubPage;
+            window.location.href = hubHref();
           }
         };
         element.querySelector('[data-action="prev"]').onclick = () => {
@@ -2866,8 +2778,124 @@
 
     function renderTOC() {
       const sidebar = document.getElementById('sidebar');
+      const prevScroll = sidebar.scrollTop;
       sidebar.innerHTML = '';
 
+      const panel = document.createElement('div');
+      panel.className = 'toc-panel';
+
+      const courses = currentPath ? currentPath.courses : [[currentCourseFile, courseDisplayTitle]];
+      if (currentPath) {
+        const head = document.createElement('a');
+        head.className = 'toc-path';
+        head.href = hubHref();
+        head.innerHTML = `
+          <span class="toc-path-chip" aria-hidden="true"><i class="ico ico-path"></i></span>
+          <span class="toc-path-text">
+            <span class="toc-path-label">Learning path</span>
+            <span class="toc-path-title">${escapeHtml(currentPath.name)}</span>
+          </span>`;
+        panel.appendChild(head);
+      }
+
+      const list = document.createElement('ol');
+      list.className = 'toc-courses';
+      courses.forEach(([file, title]) => {
+        list.appendChild(isCurrentCourseFile(file) ? renderCurrentCourse(title) : renderOtherCourse(file, title));
+      });
+      panel.appendChild(list);
+      sidebar.appendChild(panel);
+
+      sidebar.scrollTop = prevScroll;
+      const active = sidebar.querySelector('.toc-slide.is-active');
+      if (active && !pendingLeaveFile) active.scrollIntoView({ block: 'nearest' });
+    }
+
+    function renderCurrentCourse(title) {
+      const li = document.createElement('li');
+      li.className = 'toc-course is-current';
+      li.setAttribute('aria-current', 'true');
+      li.innerHTML = `
+        <div class="toc-course-head">
+          <span class="toc-course-chip" aria-hidden="true"><i class="ico ico-course"></i></span>
+          <span class="toc-course-title">${escapeHtml(title)}</span>
+        </div>`;
+      const sections = document.createElement('div');
+      sections.className = 'toc-sections';
+      renderSections(sections);
+      li.appendChild(sections);
+      return li;
+    }
+
+    function renderOtherCourse(file, title) {
+      const st = readCourseStatus(file);
+      const confirming = pendingLeaveFile === file;
+      const li = document.createElement('li');
+      li.className = 'toc-course' + (confirming ? ' is-confirming' : '');
+
+      const statusLabel = st.state === 'done' ? 'Completed' : st.state === 'progress' ? 'In progress' : 'Not started';
+      const statusMark = st.state === 'done'
+        ? '<span class="st st-done"></span>'
+        : st.state === 'progress'
+          ? `<svg class="st st-ring" viewBox="0 0 16 16"><circle class="bg" cx="8" cy="8" r="6"/><circle class="fg" cx="8" cy="8" r="6" stroke-dasharray="37.7" stroke-dashoffset="${(37.7 * (1 - st.pct / 100)).toFixed(2)}"/></svg>`
+          : '<span class="st st-new"></span>';
+
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'toc-course-row';
+      row.setAttribute('aria-expanded', confirming ? 'true' : 'false');
+      row.title = `Switch to ${title}`;
+      row.innerHTML = `
+        <span class="toc-course-chip" aria-hidden="true"><i class="ico ico-course"></i></span>
+        <span class="toc-course-title">${escapeHtml(title)}<span class="sr-only">, ${statusLabel}. Opens another course.</span></span>
+        <span class="toc-course-status" aria-hidden="true">${statusMark}<i class="ico ico-exit"></i></span>`;
+      row.onclick = () => {
+        pendingLeaveFile = confirming ? null : file;
+        renderTOC();
+        const target = pendingLeaveFile
+          ? document.querySelector('.toc-course.is-confirming .toc-leave-go')
+          : findCourseRow(file);
+        if (target) target.focus({ preventScroll: true });
+        const leaveEl = document.querySelector('.toc-leave');
+        if (leaveEl) leaveEl.scrollIntoView({ block: 'nearest' });
+      };
+      li.appendChild(row);
+
+      if (confirming) {
+        const leave = document.createElement('div');
+        leave.className = 'toc-leave';
+        leave.setAttribute('role', 'group');
+        leave.setAttribute('aria-label', `Switch to ${title}`);
+        leave.innerHTML = `
+          <p class="toc-leave-text"><strong>Switch to ${escapeHtml(title)}?</strong>You'll leave ${escapeHtml(courseDisplayTitle)}. Your progress is saved.</p>
+          <div class="toc-leave-actions">
+            <a class="toc-leave-go" href="${escapeHtml(courseHref(file))}"><span>Switch course</span></a>
+            <button type="button" class="toc-leave-stay">Stay</button>
+          </div>`;
+        const close = () => {
+          pendingLeaveFile = null;
+          renderTOC();
+          const r = findCourseRow(file);
+          if (r) r.focus();
+        };
+        leave.querySelector('.toc-leave-go').addEventListener('click', () => {
+          if (typeof saveCoursePosition === 'function') saveCoursePosition();
+        });
+        leave.querySelector('.toc-leave-stay').onclick = close;
+        li.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+        li.appendChild(leave);
+      }
+      return li;
+    }
+
+    function findCourseRow(file) {
+      const lis = document.querySelectorAll('.toc-courses > .toc-course:not(.is-current)');
+      const others = (currentPath ? currentPath.courses : []).filter(c => !isCurrentCourseFile(c[0]));
+      const i = others.findIndex(c => c[0] === file);
+      return i >= 0 && lis[i] ? lis[i].querySelector('.toc-course-row') : null;
+    }
+
+    function renderSections(container) {
       function getSidequestStepIds({ isNewFormat, targetId, parentId, type, sqIdx }) {
         // New format: sq-<targetId>-<slideNum>
         if (isNewFormat && targetId && window.sidequestNodesMap && window.sidequestNodesMap.has(String(targetId))) {
@@ -2877,230 +2905,102 @@
         // Old format: <parentId>-<type>-<idx>-<cardIdx>
         const ids = [];
         if (!parentId || !type) return ids;
-        for (let i = 0; i < 50; i++) { // hard cap to avoid infinite loops
+        for (let i = 0; i < 50; i++) {
           const id = `${parentId}-${type}-${sqIdx}-${i}`;
           if (!nodeById.has(String(id))) break;
           ids.push(String(id));
         }
         return ids;
       }
-      
-      parentSections.forEach((section, sectionIdx) => {
-        const hasChildren = section.children.length > 0 || section.sideQuests.length > 0;
-        // Section is expanded if active node is inside it
-        const isExpanded = isNodeInSection(activeNodeId, section);
-        const sectionCompleted = isSectionCompleted(section);
-        // For section titles (isSection: true), they are never the "active page" since they're not slides
-        // For standalone slides (isSection: false), they can be the active page
-        const isSectionTitle = section.isSection === true;
-        const isSlideActive = !isSectionTitle && activeNodeId === section.id;
-        
-        const sectionEl = document.createElement('div');
-        sectionEl.className = `toc-section${isExpanded ? ' expanded' : ''}`;
-        sectionEl.dataset.sectionId = section.id;
-        sectionEl.dataset.isSection = isSectionTitle ? 'true' : 'false';
-        
-        // Determine indicator state
-        let indicatorClass = 'unvisited';
-        if (isSlideActive) {
-            // This is a standalone slide (not a section title) and it's active
-            indicatorClass = 'active current-node';
-        } else if (sectionCompleted) {
-            indicatorClass = 'completed';
-        } else if (isExpanded) {
-            indicatorClass = 'active'; // Dark when expanded/in-progress
+
+      function slideRow(id, title) {
+        const isActive = activeNodeId === id;
+        const visited = visitedNodes.has(id);
+        const state = isActive ? 'active' : visited ? 'visited' : 'unvisited';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `toc-slide is-${state}`;
+        if (isActive) btn.setAttribute('aria-current', 'step');
+        btn.innerHTML = `<span class="dot ${state}" aria-hidden="true"></span><span class="toc-slide-title">${title}</span>`;
+        btn.onclick = (e) => { e.stopPropagation(); pendingLeaveFile = null; updateView(id); };
+        return btn;
+      }
+
+      function sidequestRow(sq, sqIdx, parentId) {
+        const isNewFormat = !!sq.targetId;
+        const sqId = isNewFormat ? `sq-${sq.targetId}-1` : `${parentId}-${sq.type}-${sqIdx}-0`;
+        const sqPrefix = isNewFormat ? `sq-${sq.targetId}-` : sqId.substring(0, sqId.lastIndexOf('-') + 1);
+        const stepIds = getSidequestStepIds({ isNewFormat, targetId: sq.targetId, parentId, type: sq.type, sqIdx });
+        const isActive = activeNodeId === sqId || activeNodeId.startsWith(sqPrefix);
+        const visited = visitedNodes.has(String(sqId)) || stepIds.some(id => visitedNodes.has(String(id)));
+        const state = isActive ? 'active' : visited ? 'visited' : 'unvisited';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `toc-slide is-sq is-${state}`;
+        if (isActive) btn.setAttribute('aria-current', 'step');
+        btn.innerHTML = `<span class="toc-slide-title">${sq.buttonText || sq.title}</span>`;
+        btn.onclick = (e) => { e.stopPropagation(); pendingLeaveFile = null; updateView(sqId); };
+
+        const dots = document.createElement('span');
+        dots.className = 'toc-step-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        (stepIds.length ? stepIds : [sqId]).forEach((stepId, i) => {
+          const dot = document.createElement('span');
+          dot.className = 'toc-step-dot' +
+            (visitedNodes.has(String(stepId)) ? ' visited' : '') +
+            (activeNodeId === String(stepId) ? ' active' : '');
+          dot.title = `Step ${i + 1}`;
+          dot.onclick = (ev) => { ev.stopPropagation(); pendingLeaveFile = null; updateView(String(stepId)); };
+          dots.appendChild(dot);
+        });
+        btn.appendChild(dots);
+        return btn;
+      }
+
+      parentSections.forEach(section => {
+        const sec = document.createElement('div');
+        const body = document.createElement('div');
+        body.className = 'toc-sec-body';
+
+        if (section.isSection) {
+          const open = isNodeInSection(activeNodeId, section);
+          const done = !open && isSectionCompleted(section);
+          sec.className = 'toc-sec' + (open ? ' is-open' : '');
+          sec.dataset.sectionId = section.id;
+          const head = document.createElement('button');
+          head.type = 'button';
+          head.className = 'toc-sec-head';
+          head.setAttribute('aria-expanded', open ? 'true' : 'false');
+          head.innerHTML = `
+            <span class="toc-sec-title">${section.title}</span>
+            ${done ? '<span class="toc-sec-done" role="img" aria-label="Completed"></span>' : ''}
+            <svg class="toc-sec-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          head.onclick = () => {
+            const nowOpen = sec.classList.toggle('is-open');
+            head.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          };
+          sec.appendChild(head);
+        } else {
+          // Standalone slide ahead of the first topic (e.g. the hero)
+          sec.className = 'toc-sec is-flat';
+          body.appendChild(slideRow(section.id, section.title));
         }
 
-        // For section titles, clicking anywhere toggles. For slides, clicking navigates.
-        const clickHandler = isSectionTitle 
-            ? `toggleSection('${section.id}')`
-            : `handleSlideClick('${section.id}')`;
+        section.children.forEach(child => {
+          body.appendChild(slideRow(child.id, child.title));
+          (child.sideQuests || []).forEach((sq, sqIdx) => body.appendChild(sidequestRow(sq, sqIdx, child.id)));
+        });
+        (section.sideQuests || []).forEach((sq, sqIdx) => body.appendChild(sidequestRow(sq, sqIdx, section.id)));
 
-        sectionEl.innerHTML = `
-          <div class="toc-section-header" onclick="${clickHandler}">
-            <div class="toc-section-left">
-              <div class="toc-indicator ${indicatorClass}"></div>
-              <span class="toc-section-title ${isSlideActive ? 'current-text' : ''}">${section.title}</span>
-            </div>
-            ${hasChildren ? `
-              <div class="toc-chevron-container" onclick="toggleSectionOnly(event, '${section.id}')" style="padding: 8px; margin: -8px; cursor: pointer;">
-                <svg class="toc-chevron" viewBox="0 0 12 12" fill="none">
-                  <path d="M3 4.5L6 7.5L9 4.5" stroke="#D7D7D7" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-              </div>
-            ` : ''}
-          </div>
-          ${hasChildren ? `<div class="toc-children"></div>` : ''}
-        `;
-        
-        if (hasChildren) {
-          const childrenContainer = sectionEl.querySelector('.toc-children');
-          
-          // Add main node children
-          section.children.forEach(child => {
-            const isChildActive = activeNodeId === child.id;
-            const childVisited = visitedNodes.has(child.id);
-            
-            let childIndicatorClass = 'unvisited';
-            if (isChildActive) childIndicatorClass = 'active';
-            else if (childVisited) childIndicatorClass = 'visited';
-            
-            const childEl = document.createElement('div');
-            let childClass = 'toc-child';
-            if (isChildActive) childClass += ' active';
-            else if (childVisited) childClass += ' visited';
-            else childClass += ' unvisited';
-            childEl.className = childClass;
-            childEl.onclick = (e) => {
-                e.stopPropagation(); // Prevent bubbling to parent
-                updateView(child.id);
-            };
-            childEl.innerHTML = `
-              <div class="toc-child-indicator ${childIndicatorClass}"></div>
-              <span class="toc-child-title">${child.title}</span>
-            `;
-            childrenContainer.appendChild(childEl);
-            
-            // Add sidequests for this child
-            if (child.sideQuests && child.sideQuests.length > 0) {
-              child.sideQuests.forEach((sq, sqIdx) => {
-                // New format sidequests use nodes like: sq-<targetId>-<slideNum>
-                // Old format sidequests use nodes like: <parentId>-<type>-<idx>-<cardIdx>
-                const isNewFormat = !!sq.targetId;
-                const sqId = isNewFormat ? `sq-${sq.targetId}-1` : `${child.id}-${sq.type}-${sqIdx}-0`;
-                const sqPrefix = isNewFormat ? `sq-${sq.targetId}-` : sqId.substring(0, sqId.lastIndexOf('-') + 1);
-                
-                // Get step IDs first (needed for visited check)
-                const stepIds = getSidequestStepIds({
-                  isNewFormat,
-                  targetId: sq.targetId,
-                  parentId: child.id,
-                  type: sq.type,
-                  sqIdx
-                });
-                
-                const isSqActive = activeNodeId === sqId || activeNodeId.startsWith(sqPrefix); // handle multi-card/slide sidequests
-                const sqVisited = visitedNodes.has(String(sqId)) || stepIds.some(id => visitedNodes.has(String(id)));
-                let sqClass = 'toc-child';
-                if (isSqActive) sqClass += ' active';
-                else if (sqVisited) sqClass += ' visited';
-                else sqClass += ' unvisited';
-                const sqEl = document.createElement('div');
-                sqEl.className = sqClass;
-                sqEl.style.paddingLeft = '12px';
-                sqEl.onclick = (e) => {
-                    e.stopPropagation();
-                    updateView(sqId);
-                };
-                const leftWrap = document.createElement('div');
-                leftWrap.style.display = 'flex';
-                leftWrap.style.alignItems = 'center';
-                leftWrap.style.gap = '10px';
-                leftWrap.innerHTML = `
-                  <div class="toc-child-indicator sidequest"></div>
-                  <span class="toc-child-title">${sq.buttonText || sq.title}</span>
-                `;
-                sqEl.appendChild(leftWrap);
-
-                // Step dots (one per sidequest step)
-                const dots = document.createElement('div');
-                dots.className = 'toc-step-dots';
-                // Always show at least one dot (even for 1-step sidequests)
-                const stepsToRender = stepIds.length > 0 ? stepIds : [sqId];
-                stepsToRender.forEach((stepId, i) => {
-                  const dot = document.createElement('span');
-                  dot.className = 'toc-step-dot' +
-                    (visitedNodes.has(String(stepId)) ? ' visited' : '') +
-                    (activeNodeId === String(stepId) ? ' active' : '');
-                  dot.title = `Step ${i + 1}`;
-                  dot.onclick = (ev) => {
-                    ev.stopPropagation();
-                    updateView(String(stepId));
-                  };
-                  dots.appendChild(dot);
-                });
-                // Place dots right after the title (inside leftWrap) like the design
-                leftWrap.appendChild(dots);
-                childrenContainer.appendChild(sqEl);
-              });
-            }
-          });
-          
-          // Add sidequests for the parent section itself
-          if (section.sideQuests && section.sideQuests.length > 0) {
-            section.sideQuests.forEach((sq, sqIdx) => {
-              const isNewFormat = !!sq.targetId;
-              const sqId = isNewFormat ? `sq-${sq.targetId}-1` : `${section.id}-${sq.type}-${sqIdx}-0`;
-              const sqPrefix = isNewFormat ? `sq-${sq.targetId}-` : sqId.substring(0, sqId.lastIndexOf('-') + 1);
-              const isSqActive = activeNodeId === sqId || activeNodeId.startsWith(sqPrefix);
-              const stepIds = getSidequestStepIds({
-                isNewFormat,
-                targetId: sq.targetId,
-                parentId: section.id,
-                type: sq.type,
-                sqIdx
-              });
-              const sqVisited = visitedNodes.has(String(sqId)) || stepIds.some(id => visitedNodes.has(String(id)));
-              let sqClass = 'toc-child';
-              if (isSqActive) sqClass += ' active';
-              else if (sqVisited) sqClass += ' visited';
-              else sqClass += ' unvisited';
-              const sqEl = document.createElement('div');
-              sqEl.className = sqClass;
-              sqEl.onclick = (e) => {
-                  e.stopPropagation();
-                  updateView(sqId);
-              };
-              const leftWrap = document.createElement('div');
-              leftWrap.style.display = 'flex';
-              leftWrap.style.alignItems = 'center';
-              leftWrap.style.gap = '10px';
-              leftWrap.innerHTML = `
-                <div class="toc-child-indicator sidequest"></div>
-                <span class="toc-child-title">${sq.buttonText || sq.title}</span>
-              `;
-              sqEl.appendChild(leftWrap);
-
-              const dots = document.createElement('div');
-              dots.className = 'toc-step-dots';
-              const stepsToRender = stepIds.length > 0 ? stepIds : [sqId];
-              stepsToRender.forEach((stepId, i) => {
-                const dot = document.createElement('span');
-                dot.className = 'toc-step-dot' +
-                  (visitedNodes.has(String(stepId)) ? ' visited' : '') +
-                  (activeNodeId === String(stepId) ? ' active' : '');
-                dot.title = `Step ${i + 1}`;
-                dot.onclick = (ev) => {
-                  ev.stopPropagation();
-                  updateView(String(stepId));
-                };
-                dots.appendChild(dot);
-              });
-              leftWrap.appendChild(dots);
-              childrenContainer.appendChild(sqEl);
-            });
-          }
-        }
-        
-        sidebar.appendChild(sectionEl);
+        sec.appendChild(body);
+        container.appendChild(sec);
       });
     }
 
     function handleSlideClick(slideId) {
         // Navigate to a standalone slide (not a section title)
         updateView(slideId);
-    }
-
-    function toggleSectionOnly(event, sectionId) {
-      event.stopPropagation();
-      toggleSection(sectionId);
-    }
-
-    function toggleSection(sectionId) {
-      const sectionEl = document.querySelector(`.toc-section[data-section-id="${sectionId}"]`);
-      if (sectionEl) {
-        sectionEl.classList.toggle('expanded');
-      }
     }
 
     function isNodeInSection(nodeId, section) {
@@ -3658,50 +3558,92 @@
       'Admin-Manage.txt': 'admin-manage'
     };
 
-    // Learning path orders (keyed by coursePath, used for the last-slide CTA)
-    const learningPathOrders = {
-      inventory: [
-        'with-UUID/Intro-IN-UUID.txt',
-        'with-UUID/Double-ABC-Analysis-4-IN-UUID.txt',
-        'with-UUID/Stock-Policy-IN-UUID.txt',
-        'with-UUID/Safety-Stock-IN-UUID.txt',
-        'with-UUID/Reorder-Point-IN-UUID.txt',
-        'with-UUID/Reorder-Quantity-IN-UUID.txt'
-      ],
-      supplier: [
-        'with-UUID/Suppliers-Intro-2-IN-UUID.txt',
-        'with-UUID/Supplier-Performance-IN-UUID.txt',
-        'with-UUID/Spend-Analysis-IN-UUID.txt',
-        'with-UUID/Supplier-Negotiation-IN-UUID.txt'
-      ],
-      products: [
-        'with-UUID/Products-Intro-IN-UUID.txt',
-        'with-UUID/Category-Management-IN-UUID.txt',
-        'with-UUID/New-Product-Introduction-IN-UUID.txt',
-        'with-UUID/The-Long-Tail-IN-UUID.txt'
-      ],
-      customers: [
-        'Customers-Intro-IN-UUID.txt',
-        'Customer-Segmentation-IN-UUID.txt',
-        'Customer-Profitability-IN-UUID.txt',
-        'Linked-Revenue-IN-UUID.txt',
-        'Where-To-Play-How-To-Win-IN-UUID.txt'
-      ],
-      now: [
-        'with-UUID/Now-Intro-IN-UUID.txt',
-        'with-UUID/Now-Home-IN-UUID.txt',
-        'with-UUID/Now-Insights-IN-UUID.txt',
-        'with-UUID/Now-Actions-IN-UUID.txt',
-        'with-UUID/Now-Dashboards-IN-UUID.txt'
-      ],
-      admin: [
-        'Admin-Intro.txt',
-        'Admin-Standard.txt',
-        'Admin-Custom.txt',
-        'Admin-Manage.txt'
-      ]
+    // Learning paths, keyed by the `path` URL param: name, hub page and the
+    // ordered courses (file + title as shown on the hub). Drives the
+    // breadcrumb, the TOC course list and the last-slide "next course" CTA.
+    const PATHS = {
+      inventory: { name: 'Inventory Management', hub: 'hub.html', courses: [
+        ['with-UUID/Intro-IN-UUID.txt', 'Intro to Inact - Inventory'],
+        ['with-UUID/Double-ABC-Analysis-4-IN-UUID.txt', 'Double ABC Analysis'],
+        ['with-UUID/Stock-Policy-IN-UUID.txt', 'Stock Policy'],
+        ['with-UUID/Safety-Stock-IN-UUID.txt', 'Safety Stock'],
+        ['with-UUID/Reorder-Point-IN-UUID.txt', 'Reorder Point'],
+        ['with-UUID/Reorder-Quantity-IN-UUID.txt', 'Reorder Quantity']
+      ]},
+      supplier: { name: 'Supplier Management', hub: 'supplier-hub.html', courses: [
+        ['with-UUID/Suppliers-Intro-2-IN-UUID.txt', 'Intro to Supplier Management'],
+        ['with-UUID/Supplier-Performance-IN-UUID.txt', 'Supplier Performance'],
+        ['with-UUID/Spend-Analysis-IN-UUID.txt', 'Spend Analysis'],
+        ['with-UUID/Supplier-Negotiation-IN-UUID.txt', 'Supplier Negotiation']
+      ]},
+      products: { name: 'Product Management', hub: 'products-hub.html', courses: [
+        ['with-UUID/Products-Intro-IN-UUID.txt', 'Intro to Product Management'],
+        ['with-UUID/Category-Management-IN-UUID.txt', 'Category Management'],
+        ['with-UUID/New-Product-Introduction-IN-UUID.txt', 'New Product Introduction'],
+        ['with-UUID/The-Long-Tail-IN-UUID.txt', 'The Long Tail']
+      ]},
+      customers: { name: 'End to End', hub: 'customers-hub.html', courses: [
+        ['Customers-Intro-IN-UUID.txt', 'Intro to End to End'],
+        ['Customer-Segmentation-IN-UUID.txt', 'Customer Segmentation'],
+        ['Customer-Profitability-IN-UUID.txt', 'Customer Profitability'],
+        ['Linked-Revenue-IN-UUID.txt', 'Linked Revenue'],
+        ['Where-To-Play-How-To-Win-IN-UUID.txt', 'Where to Play, How to Win']
+      ]},
+      now: { name: 'Inact Now Fundamentals', hub: 'now-hub.html', courses: [
+        ['with-UUID/Now-Intro-IN-UUID.txt', 'Inact Now: Intro'],
+        ['with-UUID/Now-Home-IN-UUID.txt', 'Inact Now: Home'],
+        ['with-UUID/Now-Insights-IN-UUID.txt', 'Inact Now: Insights'],
+        ['with-UUID/Now-Actions-IN-UUID.txt', 'Inact Now: Actions'],
+        ['with-UUID/Now-Dashboards-IN-UUID.txt', 'Inact Now: Dashboards']
+      ]},
+      admin: { name: 'Inact Now For Super Users and Admins', hub: 'admin-hub.html', courses: [
+        ['Admin-Intro.txt', 'Intro: Super Users & Admins'],
+        ['Admin-Standard.txt', 'Your Standard Solution'],
+        ['Admin-Custom.txt', 'Customising Your Solution'],
+        ['Admin-Manage.txt', 'Managing Users']
+      ]}
     };
-    
+    const learningPathOrders = Object.fromEntries(
+      Object.entries(PATHS).map(([key, p]) => [key, p.courses.map(c => c[0])])
+    );
+
+    // Entry context: 'catalog' or 'hub'. Course-to-course jumps keep it so
+    // the breadcrumb root stays where the learner came from.
+    let entryFrom = 'hub';
+    let currentPath = null;        // PATHS entry when this course belongs to coursePath
+    let courseDisplayTitle = '';
+    let pendingLeaveFile = null;   // other course whose leave-confirm is open
+
+    const baseName = f => String(f || '').split('/').pop();
+    const isCurrentCourseFile = f => baseName(f) === baseName(currentCourseFile);
+
+    function hubHref() {
+      const base = hubPage || (currentPath && currentPath.hub) || 'hub.html';
+      return entryFrom === 'catalog' ? `${base}${base.includes('?') ? '&' : '?'}from=catalog` : base;
+    }
+
+    function courseHref(file) {
+      return `course.html?course=${encodeURIComponent(file)}&path=${encodeURIComponent(coursePath)}` +
+        `&hub=${encodeURIComponent(hubPage)}&from=${entryFrom}`;
+    }
+
+    function readCourseStatus(file) {
+      const id = courseFileToId[file] || courseSlug(file).toLowerCase();
+      try {
+        const p = JSON.parse(localStorage.getItem(`course_progress_${id}`) || 'null');
+        if (p && p.completed) return { state: 'done', pct: 100 };
+        const pct = p ? Math.max(0, Math.min(100, Number(p.progress) || 0)) : 0;
+        const started = pct > 0 || localStorage.getItem(`course_position_${id}`) !== null;
+        return started ? { state: 'progress', pct: Math.max(pct, 6) } : { state: 'new', pct: 0 };
+      } catch (e) {
+        return { state: 'new', pct: 0 };
+      }
+    }
+
+    function renderCrumbs(items) {
+      LearnCrumbs.render(document.getElementById('crumbs-list'), items);
+    }
+
     function saveCourseProgressToHub(progress, completed = false) {
       if (!currentCourseId) return;
       const key = `course_progress_${currentCourseId}`;
@@ -3736,19 +3678,17 @@
       document.body.classList.add('is-tutorial');
       const tutorial = (window.TUTORIALS || []).find(t => t.id === urlParams.get('tutorial'));
 
-      // "Course: " is a bare text node ahead of the title span
-      const flowName = document.querySelector('.flow-name');
-      flowName.firstChild.nodeValue = 'Tutorial: ';
-      document.getElementById('flow-title').textContent = tutorial ? tutorial.title : 'Not found';
+      const title = tutorial ? tutorial.title : 'Not found';
+      courseDisplayTitle = title;
       document.title = (tutorial ? tutorial.title : 'Tutorial') + ' - Inact Learn';
-
-      const backBtn = document.getElementById('back-btn');
       const fromCatalog = urlParams.get('from') === 'catalog';
-      document.getElementById('back-btn-text').textContent = fromCatalog ? 'Catalog' : 'Back';
-      backBtn.onclick = () => {
-        if (fromCatalog || history.length <= 1) window.location.href = 'catalog.html';
-        else history.back();
-      };
+      renderCrumbs([
+        fromCatalog
+          ? { label: 'Catalog', href: 'catalog.html', cls: 'is-root' }
+          : { label: 'Back', back: true, cls: 'is-root',
+              onClick: () => { if (history.length <= 1) window.location.href = 'catalog.html'; else history.back(); } },
+        { label: title, current: true }
+      ]);
 
       const card = document.getElementById('content-card');
       const stage = document.createElement('div');
@@ -3773,52 +3713,26 @@
         hubPage = urlParams.get('hub') || 'hub.html';
         coursePath = urlParams.get('path') || 'inventory';
 
-        // LP nudge: shown when entering a course directly from the catalog
-        if (urlParams.get('from') === 'catalog') {
-          const LP_NAMES = {
-            inventory: 'Inventory Management',
-            supplier: 'Supplier Management',
-            products: 'Product Management',
-            customers: 'End to End',
-            now: 'Inact Now Fundamentals',
-            admin: 'Inact Now For Super Users and Admins',
-          };
-          const lpName = LP_NAMES[coursePath] || 'a learning path';
-          document.getElementById('lp-nudge-name').textContent = lpName;
-          document.getElementById('lp-nudge-link').href = hubPage;
+        entryFrom = urlParams.get('from') === 'catalog' ? 'catalog' : 'hub';
+        const SOL_BY_PATH = { inventory: 'inventory', supplier: 'suppliers', products: 'products', customers: 'customers', now: 'functionality', admin: 'functionality' };
+        if (SOL_BY_PATH[coursePath] && window.solApply) solApply(SOL_BY_PATH[coursePath]);
+        const pathEntry = PATHS[coursePath];
+        currentPath = pathEntry && pathEntry.courses.some(c => isCurrentCourseFile(c[0])) ? pathEntry : null;
+        const pathCourse = currentPath && currentPath.courses.find(c => isCurrentCourseFile(c[0]));
+        courseDisplayTitle = pathCourse ? pathCourse[1]
+          : courseSlug(courseFile).replace(/^gen-/i, '').replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
 
-          const nudge = document.getElementById('lp-nudge');
-          const timerEl = document.getElementById('lp-nudge-timer');
-          let dismissTimer;
-
-          const closeNudge = () => {
-            clearTimeout(dismissTimer);
-            nudge.classList.remove('is-open');
-          };
-
-          document.getElementById('lp-nudge-dismiss').addEventListener('click', closeNudge);
-          document.getElementById('lp-nudge-link').addEventListener('click', closeNudge);
-
-          setTimeout(() => {
-            nudge.classList.add('is-open');
-            timerEl.innerHTML = '<div class="lp-nudge-timer-fill"></div>';
-            dismissTimer = setTimeout(closeNudge, 12000);
-          }, 900);
+        const crumbs = [];
+        if (coursePath === 'custom') {
+          crumbs.push({ label: 'My Courses', href: hubPage || 'my-courses.html', cls: 'is-root' });
+        } else {
+          crumbs.push(LearnCrumbs.root(entryFrom));
+          if (currentPath) crumbs.push({ label: currentPath.name, href: hubHref(), icon: 'path', cls: 'is-path' });
         }
-        
-        // Set up back button
-        const backBtn = document.getElementById('back-btn');
-        const backBtnText = document.getElementById('back-btn-text');
-        if (backBtn) {
-          const fromParam = urlParams.get('from');
-          if (fromParam === 'catalog') {
-            backBtnText.textContent = 'Catalog';
-            backBtn.onclick = () => { window.location.href = 'catalog.html'; };
-          } else {
-            backBtnText.textContent = coursePath === 'custom' ? 'My Courses' : 'Learning Path';
-            backBtn.onclick = () => { window.location.href = hubPage; };
-          }
-        }
+        crumbs.push({ label: courseDisplayTitle, icon: 'course', current: true, cls: 'is-current' });
+        renderCrumbs(crumbs);
+        document.title = courseDisplayTitle + ' - Inact Learn';
+
         console.log('Loading course:', courseFile, 'from URL params:', urlParams.get('course'));
         const cacheParam = Date.now();
         // Each learning path keeps its courses in three folders:
@@ -3846,7 +3760,6 @@
         // authored ones; it is an implementation detail, not part of the title.
         const flowTitle = courseSlug(courseFile).replace(/^gen-/i, '')
           .replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-        document.getElementById('flow-title').textContent = flowTitle;
         
         // Build node map
         courseData.forEach(mainNodeData => {
@@ -3946,6 +3859,13 @@
         const completeHeroTitle = completeHeroNode && completeHeroNode.content
           ? (completeHeroNode.content.match(/hero_title:\s*(.+)/) || [])[1] : '';
         const courseTitle = completeHeroTitle ? toPlainTitle(completeHeroTitle.trim()) : flowTitle;
+        // Courses outside a path only have a filename; prefer the hero title
+        if (!pathCourse && completeHeroTitle) {
+          courseDisplayTitle = courseTitle;
+          crumbs[crumbs.length - 1].label = courseTitle;
+          renderCrumbs(crumbs);
+          document.title = courseTitle + ' - Inact Learn';
+        }
 
         // Last course of a learning path earns its achievement badge on the completion slide
         const PATH_ACHIEVEMENTS = {
@@ -4096,7 +4016,7 @@
         activeTrigger = trigger;
         currentScope = 'slide';
         scopeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.scope === 'slide'));
-        const title = document.getElementById('flow-title')?.textContent?.trim() || 'Course';
+        const title = courseDisplayTitle || 'Course';
         popName.textContent = title;
         // Reset copy button to normal state
         copyBtn.classList.remove('is-copied');
