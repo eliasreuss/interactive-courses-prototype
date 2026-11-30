@@ -1,5 +1,5 @@
 // Recap video registry: course id -> video. Add a course here once its recap is
-// rendered and copied into recaps/. Read by recap-review.js (Watch Recap pills)
+// rendered and copied into recaps/. Read by recap-review.js (Watch video pills)
 // and by the catalog (video count on learning path cards).
 window.LEARN_RECAPS = {
   'category-management': {

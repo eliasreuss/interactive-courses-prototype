@@ -1,8 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════════
    RECAP REVIEW — shared across the Learn hubs and My Courses.
-   Self-contained: injects its own styles + markup. A finished course
-   with a recap video gets a "Watch Recap" pill beside its type pill;
-   the recap plays in a theatre dialog.
+   Self-contained: injects its own styles + markup. Every course
+   with a recap video gets a "Watch video" pill beside its type pill,
+   whether or not it has been started; the video plays in a theatre
+   dialog. Watching it records no course progress.
    Courses without a recap behave exactly as before.
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -34,7 +35,6 @@
   }
 
   function recapFor(card) {
-    if (!card.querySelector('.card-progress.completed')) return null;
     var byId = RECAPS[card.getAttribute('data-course-id')];
     if (byId) return byId;
     var file = basename(card.getAttribute('data-file') || fileFromHref(card.getAttribute('data-href')));
@@ -70,15 +70,14 @@
 
   var CSS = [
     /* The card's thumbnail becomes the recap's video thumbnail */
-    /* Watch Recap pill leads the card's top bar, before the type pill */
+    /* Watch video pill leads the card's top bar, before the type pill */
     '.rr-watch{display:inline-flex;align-items:center;gap:6px;margin:0 8px 0 0;padding:10px 14px;border:0;border-radius:100px;background:var(--rr-bg,#304642);font:inherit;font-size:13px;font-weight:600;line-height:1;color:var(--rr-fg,#F9F7F5);white-space:nowrap;pointer-events:auto;cursor:pointer;transition:background-color 150ms ease,transform 200ms cubic-bezier(0.25,1,0.5,1),box-shadow 200ms ease}',
     '.rr-watch svg{width:12px;height:12px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}',
     '.rr-watch:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(var(--rr-shadow,48, 70, 66),0.18)}',
     '.rr-watch:active{transform:none;box-shadow:none}',
     '.rr-watch:focus-visible{outline:2px solid var(--color-accent,#FF5A00);outline-offset:2px}',
-    /* Course, Watch Recap, length and bookmark need about 355px. On tighter
-       cards the course length goes first: the course is already finished,
-       so it is the least useful thing on the bar. */
+    /* Course, Watch video, length and bookmark need about 355px. On tighter
+       cards the course length goes first. */
     '.course-card.rr-has-watch .card-type-pill{margin-right:auto}',
     '.course-card.rr-has-watch .card-top-bar{container-type:inline-size}',
     '@container (max-width:355px){.course-card.rr-has-watch .course-duration-pill{display:none}}',
@@ -134,7 +133,7 @@
     document.head.appendChild(style);
   }
 
-  /* ── Watch recap button ── */
+  /* ── Watch video button ── */
   function themeStyle(recap) {
     var t = THEMES[recap.solution];
     return t ? ' style="--rr-bg:' + t.bg + ';--rr-fg:' + t.fg + ';--rr-shadow:' + t.shadow + '"' : '';
@@ -149,8 +148,8 @@
       if (!recap || !typePill) return;
       card.classList.add('rr-has-watch');
       typePill.insertAdjacentHTML('beforebegin',
-        '<button type="button" class="rr-watch"' + themeStyle(recap) + ' aria-label="Watch the recap of ' + escapeHtml(titleOf(card)) + ', ' + recap.length + '">' +
-          '<span class="rr-watch-text">Watch Recap</span>' + ICON_PLAY_OUTLINE +
+        '<button type="button" class="rr-watch"' + themeStyle(recap) + ' aria-label="Watch the video of ' + escapeHtml(titleOf(card)) + ', ' + recap.length + '">' +
+          '<span class="rr-watch-text">Watch video</span>' + ICON_PLAY_OUTLINE +
         '</button>');
     });
   }
@@ -174,19 +173,19 @@
     theatre.setAttribute('aria-labelledby', 'rr-theatre-title');
     theatre.innerHTML =
       '<div class="rr-stage">' +
-        '<div class="rr-bar"><div><span class="rr-label">Recap</span><h2 id="rr-theatre-title"></h2></div>' +
-          '<button type="button" class="rr-close" data-rr="close-theatre" aria-label="Close recap">' + ICON_CLOSE + '</button></div>' +
+        '<div class="rr-bar"><div><span class="rr-label">Video</span><h2 id="rr-theatre-title"></h2></div>' +
+          '<button type="button" class="rr-close" data-rr="close-theatre" aria-label="Close video">' + ICON_CLOSE + '</button></div>' +
         '<div class="rr-frame">' +
           '<video controls playsinline preload="metadata"></video>' +
           '<div class="rr-panel" data-rr-panel="end" hidden>' +
-            '<h3>Recap complete</h3>' +
+            '<h3>Video complete</h3>' +
             '<div class="rr-actions"></div></div>' +
           '<div class="rr-panel" data-rr-panel="error" role="alert" hidden>' +
-            '<h3>The recap couldn’t load</h3>' +
-            '<p>Check your connection and try again, or go back into the course.</p>' +
+            '<h3>The video couldn’t load</h3>' +
+            '<p>Check your connection and try again, or go to the course.</p>' +
             '<div class="rr-actions">' +
               '<button type="button" class="rr-btn" data-rr="retry">' + ICON_REPLAY + '<span>Try again</span></button>' +
-              '<button type="button" class="rr-btn rr-btn--primary" data-rr="revisit-theatre"><span>Revisit the course</span></button>' +
+              '<button type="button" class="rr-btn rr-btn--primary" data-rr="revisit-theatre"><span>Go to the course</span></button>' +
             '</div></div>' +
         '</div>' +
       '</div>';
@@ -229,7 +228,7 @@
     var actions = theatre.querySelector('[data-rr-panel="end"] .rr-actions');
     actions.innerHTML =
       '<button type="button" class="rr-btn" data-rr="replay">' + ICON_REPLAY + '<span>Replay</span></button>' +
-      '<button type="button" class="rr-btn' + (next ? '' : ' rr-btn--primary') + '" data-rr="revisit-theatre"><span>Revisit the course</span></button>' +
+      '<button type="button" class="rr-btn' + (next ? '' : ' rr-btn--primary') + '" data-rr="revisit-theatre"><span>Go to the course</span></button>' +
       (next ? '<button type="button" class="rr-btn rr-btn--primary" data-rr="next"><span>Next: ' + escapeHtml(titleOf(next)) + '</span></button>' : '');
     setPanel('end');
     actions.querySelector('.rr-btn--primary').focus({ preventScroll: true });
@@ -263,7 +262,7 @@
     setPanel(null);
     video.poster = recap.poster;
     video.src = recap.src;
-    video.setAttribute('aria-label', 'Recap video: ' + titleOf(card));
+    video.setAttribute('aria-label', 'Video: ' + titleOf(card));
     theatre.classList.remove('is-closing');
     document.documentElement.style.overflow = 'hidden';
     theatre.showModal();
@@ -301,7 +300,7 @@
   }
 
   /* ── Interception. Capture phase, so the page's own card handlers never
-        see a press on the Watch recap button. ── */
+        see a press on the Watch video button. ── */
   function onClick(e) {
     if (bypass) return;
     var button = e.target && e.target.closest && e.target.closest('.rr-watch');
