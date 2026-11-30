@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to Linked Revenue]
+[id:1/topic: Introduction]
 
 slide_id: b7238acd-565d-40e9-a22f-6d17856ec055
-index_title: Welcome to Linked Revenue
+index_title: Welcome to the course
 title: 
 type: hero
 ---

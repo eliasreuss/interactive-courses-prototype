@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to Customer Profitability]
+[id:1/topic: Introduction]
 
 slide_id: b920502a-0a81-494e-a982-ea2cfe398c4f
-index_title: Welcome to Customer Profitability
+index_title: Welcome to the course
 title: 
 type: hero
 ---

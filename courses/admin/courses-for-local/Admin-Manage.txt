@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to the Course: Managing Users]
+[id:1/topic: Introduction]
 
 slide_id: a2faec59-f206-4d07-aa25-41fa8197d1af
-index_title: Welcome to the Course: Managing Users
+index_title: Welcome to the course
 title: 
 type: hero
 ---

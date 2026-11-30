@@ -1,5 +1,5 @@
 slide_id: c45278b3-f3e3-4c29-afcd-c27943bf9069
-index_title: Welcome to the Learning Path
+index_title: Welcome to the learning path
 title: 
 type: hero
 ---

@@ -1,5 +1,5 @@
 slide_id: a2104816-aa89-466a-88d6-630acc59733c
-index_title: Welcome to the Learning Path: Product Management
+index_title: Welcome to the learning path
 title: 
 type: hero
 ---

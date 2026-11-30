@@ -1,7 +1,7 @@
-[id:1/topic: Welcome]
+[id:1/topic: Introduction]
 
 slide_id: fac051f3-6875-485f-98fa-21daac359ecd
-index_title: Welcome
+index_title: Welcome to the course
 title: 
 type: hero
 ---

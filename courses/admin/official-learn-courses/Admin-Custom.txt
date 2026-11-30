@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to the Course: Customising Your Solution]
+[id:1/topic: Introduction]
 
 slide_id: be1ba055-4bfe-492c-8dbd-1498dd5eddaf
-index_title: Welcome to the Course: Customising Your Solution
+index_title: Welcome to the course
 title: Welcome to the Course: Customising Your Solution
 type: hero
 ---

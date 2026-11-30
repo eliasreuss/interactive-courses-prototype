@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to the Course: Your Standard Solution]
+[id:1/topic: Introduction]
 
 slide_id: ddba1bfc-49ba-44d4-9a2f-955495612301
-index_title: Welcome to the Course: Your Standard Solution
+index_title: Welcome to the course
 title: Welcome to the Course: Your Standard Solution
 type: hero
 ---

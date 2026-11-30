@@ -1,5 +1,5 @@
 slide_id: a4d62933-c4f0-4b6e-b90a-8514ecaf4b8e
-index_title: Welcome to Inact Now for Super Users and Admins
+index_title: Welcome to the learning path
 title: Inact Now for Super Users and Admins
 type: hero
 ---

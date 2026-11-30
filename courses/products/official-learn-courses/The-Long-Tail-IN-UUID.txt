@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to The Long Tail]
+[id:1/topic: Introduction]
 
 slide_id: d263abc4-062d-47fa-87cf-46245e95e34d
-index_title: Welcome to The Long Tail
+index_title: Welcome to the course
 title: 
 type: hero
 ---

@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to Customer Segmentation]
+[id:1/topic: Introduction]
 
 slide_id: a8069238-1e7e-4fe9-9573-d65474566376
-index_title: Welcome to Customer Segmentation
+index_title: Welcome to the course
 title: 
 type: hero
 ---

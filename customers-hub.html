@@ -990,7 +990,12 @@
   .nav-progress-tooltip::after { content: ''; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); border: 5px solid transparent; border-bottom-color: #304642; }
   .nav-progress-bar-wrap:hover .nav-progress-tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media (max-width: 680px) { .nav-progress-widget { background: transparent; padding: 0; } .nav-progress-bar-wrap { display: none; } .nav-continue-btn { font-size: 12px; padding: 0 15px; } }
-  </style>
+  
+  /* My Courses is locked in the shared prototype: no link, lock icon. */
+  .nav a.is-locked { display: inline-flex; align-items: center; gap: 6px; cursor: not-allowed; }
+  .nav a.is-locked:hover { opacity: 0.65; background: none; }
+  .nav-lock-ico { width: 14px; height: 14px; flex: none; background-color: currentColor; -webkit-mask: url('SVGs/tabler/lock.svg') center / contain no-repeat; mask: url('SVGs/tabler/lock.svg') center / contain no-repeat; }
+</style>
   <link rel="stylesheet" href="breadcrumbs.css">
   <script src="breadcrumbs.js"></script>
 </head>
@@ -1003,7 +1008,7 @@
       <nav class="nav">
         <a href="index.html">Home</a>
         <a href="catalog.html">Catalog</a>
-        <a href="my-courses.html">My Courses</a>
+        <a class="is-locked" aria-disabled="true" title="Not available in this prototype">My Courses<span class="nav-lock-ico" aria-hidden="true"></span></a>
       </nav>
     </div>
     <div class="header-right">

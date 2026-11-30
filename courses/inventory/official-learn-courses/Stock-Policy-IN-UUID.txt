@@ -1,7 +1,7 @@
 [id:1/topic: Introduction]
 
 slide_id: e77af8da-b726-4ec3-b436-770ae8cfa8b2
-index_title: Welcome
+index_title: Welcome to the course
 title: 
 title-align: center
 type: hero

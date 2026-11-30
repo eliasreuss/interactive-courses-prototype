@@ -1,7 +1,7 @@
-[id:1/topic: Introduction to Insights]
+[id:1/topic: Introduction]
 
 slide_id: eb141b89-9de9-4320-a8b0-f407b5af2785
-index_title: Welcome to the Course
+index_title: Welcome to the course
 title: 
 type: hero
 ---

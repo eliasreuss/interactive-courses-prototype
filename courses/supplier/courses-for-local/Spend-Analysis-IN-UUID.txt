@@ -1,7 +1,7 @@
-[id:1/topic: Welcome: Spend Analysis]
+[id:1/topic: Introduction]
 
 slide_id: d4098e4b-6e0a-4bae-a443-0c7f0d543b70
-index_title: Welcome to the course: Spend Analysis
+index_title: Welcome to the course
 title: 
 type: hero
 ---

@@ -1,7 +1,7 @@
-[id:1/topic: Introduction to Supplier Performance]
+[id:1/topic: Introduction]
 
 slide_id: c517d7c1-d795-4ff4-9730-f0c2fe8f5aa6
-index_title: Welcome to the Course
+index_title: Welcome to the course
 title: 
 type: hero
 ---

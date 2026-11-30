@@ -1,5 +1,5 @@
 slide_id: d8bcdb5b-e0f1-4a78-98ea-d27cddbd7da5
-index_title: Welcome
+index_title: Welcome to the learning path
 title: 
 title-align: center
 type: hero

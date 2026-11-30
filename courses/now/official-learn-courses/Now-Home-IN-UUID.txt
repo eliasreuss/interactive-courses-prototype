@@ -1,5 +1,5 @@
 slide_id: e9f3f402-0906-48e9-b32b-3b683792b264
-index_title: Welcome to the Course
+index_title: Welcome to the course
 title: 
 type: hero
 ---

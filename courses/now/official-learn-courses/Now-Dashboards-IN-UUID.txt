@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to the Course: Dashboards]
+[id:1/topic: Introduction]
 
 slide_id: ebd30fa5-7fde-4c68-9593-ab5f00042abf
-index_title: Welcome to the Course: Dashboards
+index_title: Welcome to the course
 title: 
 type: hero
 ---

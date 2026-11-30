@@ -1,7 +1,7 @@
 [id:1/topic: Introduction]
 
 slide_id: b9288a99-813b-4917-a665-69c3811b67eb
-index_title: Welcome to the course: Supplier Negotiation
+index_title: Welcome to the course
 title: 
 type: hero
 ---

@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to New Product Introduction]
+[id:1/topic: Introduction]
 
 slide_id: ab2a0ac3-8a52-4970-ad6c-144992f6ab98
-index_title: Welcome to New Product Introduction
+index_title: Welcome to the course
 title: 
 type: hero
 ---

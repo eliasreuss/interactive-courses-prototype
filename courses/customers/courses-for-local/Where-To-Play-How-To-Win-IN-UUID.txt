@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to Where to Play, How to Win]
+[id:1/topic: Introduction]
 
 slide_id: b4bf4f51-1dc2-48aa-b832-ef23b7f72dd0
-index_title: Welcome to Where to Play, How to Win
+index_title: Welcome to the course
 title: 
 type: hero
 ---

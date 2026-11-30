@@ -2197,6 +2197,11 @@
     .nav a { padding: 7px 8px; font-size: 12px; }
   }
 
+
+  /* My Courses is locked in the shared prototype: no link, lock icon. */
+  .nav a.is-locked { display: inline-flex; align-items: center; gap: 6px; cursor: not-allowed; }
+  .nav a.is-locked:hover { opacity: 0.65; background: none; }
+  .nav-lock-ico { width: 14px; height: 14px; flex: none; background-color: currentColor; -webkit-mask: url('SVGs/tabler/lock.svg') center / contain no-repeat; mask: url('SVGs/tabler/lock.svg') center / contain no-repeat; }
 </style>
 </head>
 <body>
@@ -2207,7 +2212,7 @@
     <nav class="nav">
       <a href="index.html" id="nav-home" class="active">Home</a>
       <a href="catalog.html">Catalog</a>
-      <a href="my-courses.html">My Courses</a>
+      <a class="is-locked" aria-disabled="true" title="Not available in this prototype">My Courses<span class="nav-lock-ico" aria-hidden="true"></span></a>
     </nav>
   </div>
   <div class="header-right">

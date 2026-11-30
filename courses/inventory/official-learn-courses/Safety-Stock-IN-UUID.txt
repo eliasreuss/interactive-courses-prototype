@@ -1,7 +1,7 @@
-[id:1/topic: Welcome]
+[id:1/topic: Introduction]
 
 slide_id: e914dcab-ec83-4d21-940b-e97b84f7c59d
-index_title: Welcome
+index_title: Welcome to the course
 title: 
 type: hero
 ---

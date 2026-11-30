@@ -1,5 +1,5 @@
 slide_id: ecf98171-5fd9-437e-8e23-2121758d7569
-index_title: Welcome to Supplier Management
+index_title: Welcome to the learning path
 title: 
 type: hero
 ---

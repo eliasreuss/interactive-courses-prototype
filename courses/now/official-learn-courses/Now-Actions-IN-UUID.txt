@@ -1,7 +1,7 @@
-[id:1/topic: Welcome to the Course: Actions]
+[id:1/topic: Introduction]
 
 slide_id: ef77fc87-e3fe-4c08-86ea-05d3f47d944a
-index_title: Welcome to the Course: Actions
+index_title: Welcome to the course
 title: 
 type: hero
 ---
